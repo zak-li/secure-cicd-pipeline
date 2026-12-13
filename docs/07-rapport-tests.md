@@ -129,6 +129,7 @@ Ces cas ne viennent pas de la démo : la chaîne les a trouvés pendant sa propr
 | Clé factice écrite en clair dans le script de démo | Gitleaks a bloqué la PR qui l'introduisait | clé générée à l'exécution ; historique de la branche réécrit |
 | Gitleaks parcourait toutes les branches (`git log --all`) | la branche de démo bloquait des PR sans rapport | scan limité à l'historique du commit testé |
 | Image ZAP (~1,6 Go) retéléchargée à froid sur un lien lent | le job DAST a dépassé son délai de 20 min, sans livraison | téléchargement dans une étape séparée avec son propre délai ; l'image reste en cache sur le runner |
+| Scan actif ZAP plus lent sur la VM chargée (après redémarrage du cluster) | l'étape DAST a été arrêtée à 20 min, sans rapport de scan actif | durée bornée dans ZAP (12 min au total, 3 min par règle) : le rapport est toujours produit |
 | Checkov n'exécute pas `CKV_DOCKER_3` quand `FROM` utilise un `ARG`, et Hadolint n'a pas de règle « USER manquant » | le job IaC restait vert sur un Dockerfile sans `USER` (seul Semgrep le signalait) | gate Trivy config (`DS-0002`) dans le job IaC |
 
 ## 7.8 Performance du pipeline

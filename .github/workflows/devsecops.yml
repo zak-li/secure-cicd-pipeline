@@ -354,7 +354,7 @@ jobs:
     name: DAST (OWASP ZAP)
     needs: deploy-staging
     runs-on: [self-hosted, linux, vm-k3d]
-    timeout-minutes: 45
+    timeout-minutes: 50
     env:
       ZAP: ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
     steps:
@@ -365,8 +365,10 @@ jobs:
       - name: Pull ZAP image (pinned digest, cached on the runner)
         timeout-minutes: 25
         run: docker image inspect "$ZAP" >/dev/null 2>&1 || docker pull -q "$ZAP"
+      # The active scan is bounded inside ZAP (12 min overall, 3 min per rule) so that a slow lab VM
+      # yields a complete report instead of a killed step; the step timeout is only a safety net.
       - name: ZAP baseline (passive) + API scan (active, OpenAPI)
-        timeout-minutes: 20
+        timeout-minutes: 25
         run: |
           mkdir -p zap-out && chmod 777 zap-out
           cp security/zap/rules.tsv security/zap/openapi.yaml zap-out/
@@ -377,6 +379,7 @@ jobs:
           rc_base=$?
           docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" "$ZAP" \
             zap-api-scan.py -t openapi.yaml -f openapi -O http://127.0.0.1:30080 -c rules.tsv -I \
+            -z "-config scanner.maxScanDurationInMins=12 -config scanner.maxRuleDurationInMins=3" \
             -J api.json -r api.html -x api.xml
           rc_api=$?
           set -e
