@@ -32,7 +32,7 @@ Le script introduit volontairement quatre défauts classiques :
 
 À montrer : la PR rouge, les annotations sur les lignes fautives, l'onglet *Security*, le résumé
 *Quality gate* (« Delivery blocked by: … »), et le bouton *Merge* bloqué par le ruleset.
-Résultat mesuré : **5 contrôles rouges** (Secrets, SAST, SCA, Lint & tests, IaC & Dockerfile) — voir [rapport de tests](07-rapport-tests.md).
+Résultat mesuré ([PR #1](https://github.com/zak-li/secure-cicd-pipeline/pull/1)) : **5 contrôles rouges** (Secrets, SAST, SCA, Lint & tests, IaC & Dockerfile) — voir [rapport de tests](07-rapport-tests.md).
 
 ## 8.2 Correction → livraison
 

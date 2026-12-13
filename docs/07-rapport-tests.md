@@ -11,7 +11,7 @@ colonne *Preuve* indique où le retrouver.
 | CVE CRITICAL/HIGH dans l'image | 56 (dont 9 corrigeables), base `python:3.12-slim` | **0** (toutes sévérités), base Alpine épinglée par digest | Trivy image, job *Image* |
 | Taille de l'image | 261 Mo | **154 Mo** | `docker images` |
 | Erreurs 500 / XSS trouvées par DAST | 3 erreurs 500 + 1 XSS stockée | **0** (seulement des alertes Low/Info) | ZAP, correctif applicatif (§7.3) |
-| Défauts de la PR piégée bloqués avant fusion | — | **4 défauts sur 4**, par **5 contrôles** | PR piégée (§7.4) |
+| Défauts de la PR piégée bloqués avant fusion | — | **4 défauts sur 4**, par **5 contrôles** | [PR #1](https://github.com/zak-li/secure-cicd-pipeline/pull/1) (§7.4) |
 | Checkov (Terraform + manifestes rendus + Dockerfile) | — | **184 réussis, 0 échec**, 1 exception justifiée | job *IaC* |
 | Benchmarks CIS : kube-bench / Docker Bench | — | **63 / 1** (sans objet) ; score Docker **3 → 30** | `docs/evidence/` |
 | Centralisation (DefectDojo) | — | 17 constats importés de 2 runs ; **0 High/Critical sur `main`** | `docs/evidence/defectdojo.md` |
@@ -53,6 +53,8 @@ après la correction. Total aujourd'hui : 25 cas de test, couverture ≥ 85 % im
 Après correction, ZAP ne remonte que des alertes Low/Info, documentées dans `security/zap/rules.tsv`.
 
 ## 7.4 PR piégée : `scripts/demo-vulnerable.sh`
+
+Résultat consultable : [PR #1](https://github.com/zak-li/secure-cicd-pipeline/pull/1), fermée sans fusion.
 
 | Défaut introduit | Constat (règle) | Contrôle rouge |
 |---|---|---|
